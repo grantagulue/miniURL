@@ -1,3 +1,5 @@
+import UrlShortenerContainer from "@/components/url-shortener-container";
+
 const Home = () => {
   return (
     <main className="mx-auto max-w-xl py-12 md:py-24">
@@ -7,6 +9,7 @@ const Home = () => {
           Shorten your long URLs and share them easily.
         </p>
       </div>
+      <UrlShortenerContainer />
     </main>
   );
 };
