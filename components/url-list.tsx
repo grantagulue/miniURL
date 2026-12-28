@@ -1,8 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { CopyIcon, EyeIcon } from "lucide-react";
+import { useState } from "react";
 
 export default function UrlList() {
+  const [urls, setUrls] = useState<string>("");
+
+  const fetchUrls = async () => {
+    try {
+      const response = await fetch("/api/urls", { method: "GET" });
+
+      const data = await response.json();
+      setUrls(data);
+    } catch (error) {}
+  };
   return (
     <div>
       <h2 className="text-2xl font-bold mb-2">Recent URLs</h2>
