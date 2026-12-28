@@ -24,7 +24,7 @@ export default function UrlList() {
               <CopyIcon className="w-4 h-4" />
               <span className="sr-only">Copy URL</span>
             </Button>
-            <span className="flex items-center">
+            <span className="flex items-center text-sm">
               <EyeIcon className="h-4 w-4" />
               100 views
             </span>

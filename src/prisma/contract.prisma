@@ -1,0 +1,14 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model Url {
+  id String @id @default(cuid())
+  originalUrl String
+  shortCode String
+  createdAt DateTime @default(now())
+  visits Int @default(0)
+}
