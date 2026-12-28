@@ -6,9 +6,9 @@ capabilities {
 }
 
 model Url {
-  id String @id @default(cuid())
+  id String @id @onCreate(cuid(2))
   originalUrl String
-  shortCode String
+  shortCode String @unique
   createdAt DateTime @default(now())
   visits Int @default(0)
 }
