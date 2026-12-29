@@ -1,3 +1,5 @@
+export const instant = false;
+
 import { db } from "@/src/prisma/db";
 import { notFound, redirect } from "next/navigation";
 
