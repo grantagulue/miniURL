@@ -14,6 +14,7 @@ type Url = {
 
 export default function UrlList() {
   const [urls, setUrls] = useState<Url[]>([]);
+  const [copied, setCopied] = useState<boolean>(false);
 
   const shortenerUrl = (code: string) =>
     `${process.env.NEXT_PUBLIC_BASE_URL}/${code}`;
@@ -27,6 +28,13 @@ export default function UrlList() {
     } catch (error) {
       console.error("Error fetching URLs", error);
     }
+  };
+
+  const handleCopyUrl = (code: string) => {
+    const fullUrl = `${shortenerUrl(code)}`;
+    navigator.clipboard.writeText(fullUrl).then(() => {
+      setCopied(true);
+    });
   };
 
   useEffect(() => {
@@ -51,6 +59,7 @@ export default function UrlList() {
                 variant="ghost"
                 size="icon"
                 className="text-muted-foreground hover:bg-muted"
+                onClick={() => handleCopyUrl(url.shortCode)}
               >
                 <CopyIcon className="w-4 h-4" />
                 <span className="sr-only">Copy URL</span>
