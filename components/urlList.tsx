@@ -78,12 +78,12 @@ export default function UrlList() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-2 w-140">Recent URLs</h2>
+      <h2 className="text-2xl font-bold mb-2 w-125">Recent URLs</h2>
       <ul className="space-y-2">
         {urls.map((url) => (
           <li
             key={url.id}
-            className="flex items-center gap-2 justify-between bg-card rounded-md text-card-foreground border p-3"
+            className="flex items-center h-12 gap-2 justify-between bg-card rounded-md text-card-foreground border p-3"
           >
             <Link
               href={`/${url.shortCode}`}
