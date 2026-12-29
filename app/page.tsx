@@ -1,4 +1,4 @@
-import UrlShortenerContainer from "@/components/url-shortener-container";
+import UrlShortenerContainer from "@/components/urlShortenerContainer";
 
 const Home = () => {
   return (
