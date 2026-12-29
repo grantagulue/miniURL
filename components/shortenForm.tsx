@@ -42,7 +42,7 @@ export default function ShortenForm({ handleUrlShortened }: ShortenFormProps) {
           required
         />
 
-        <Button className="w-full p-2" type="submit">
+        <Button className="w-full p-2" type="submit" disabled={isLoading}>
           {isLoading ? "Shortening..." : "Shorten URL"}
         </Button>
       </div>
