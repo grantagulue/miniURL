@@ -32,7 +32,7 @@ export default function ShortenForm({ handleUrlShortened }: ShortenFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="mb-4">
-      <div className="space-y-4">
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
         <Input
           value={url}
           onChange={(e) => setUrl(e.target.value)}
@@ -42,7 +42,11 @@ export default function ShortenForm({ handleUrlShortened }: ShortenFormProps) {
           required
         />
 
-        <Button className="w-full p-2" type="submit" disabled={isLoading}>
+        <Button
+          className="h-12 w-full px-6 sm:w-auto"
+          type="submit"
+          disabled={isLoading}
+        >
           {isLoading ? "Shortening..." : "Shorten URL"}
         </Button>
       </div>

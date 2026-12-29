@@ -78,21 +78,21 @@ export default function UrlList() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-2 w-125">Recent URLs</h2>
+      <h2 className="mb-2 text-xl font-bold sm:text-2xl">Recent URLs</h2>
       <ul className="space-y-2">
         {urls.map((url) => (
           <li
             key={url.id}
-            className="flex items-center h-12 gap-2 justify-between bg-card rounded-md text-card-foreground border p-3"
+            className="flex flex-col gap-3 rounded-md border bg-card p-3 text-card-foreground sm:min-h-12 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
           >
             <Link
               href={`/${url.shortCode}`}
               target="_blank"
-              className="text-blue-500"
+              className="min-w-0 truncate text-sm text-blue-500 sm:text-base"
             >
               {shortenerUrl(url.shortCode)}
             </Link>
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
               <Button
                 variant="ghost"
                 size="icon"
