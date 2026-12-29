@@ -13,6 +13,7 @@ export default function ShortenForm({ handleUrlShortened }: ShortenFormProps) {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsLoading(true);
     try {
       const response = await fetch("/api/shorten", {
         method: "POST",
@@ -25,6 +26,7 @@ export default function ShortenForm({ handleUrlShortened }: ShortenFormProps) {
     } catch (error) {
       console.error("Error shortening URL: ", error);
     } finally {
+      setIsLoading(false);
     }
   };
 
@@ -39,8 +41,9 @@ export default function ShortenForm({ handleUrlShortened }: ShortenFormProps) {
           placeholder="Enter URL to shorten"
           required
         />
+
         <Button className="w-full p-2" type="submit">
-          Shorten URL
+          {isLoading ? "Shortening..." : "Shorten URL"}
         </Button>
       </div>
     </form>
