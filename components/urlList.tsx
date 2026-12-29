@@ -43,7 +43,7 @@ export default function UrlList() {
       setTimeout(() => {
         setCopied(false);
         setCopyUrl("");
-      }, 3000);
+      }, 2000);
     });
   };
 
