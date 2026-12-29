@@ -136,6 +136,18 @@
   }
 }
 
+.brand-cursive {
+  font-family: "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive;
+}
+
+.brand-blue {
+  color: #2563eb;
+}
+
+.brand-black {
+  color: #000;
+}
+
 @theme inline {
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
