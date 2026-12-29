@@ -3,8 +3,13 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 
-export default function ShortenForm() {
+interface ShortenFormProps {
+  handleUrlShortened: () => void;
+}
+
+export default function ShortenForm({ handleUrlShortened }: ShortenFormProps) {
   const [url, setUrl] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -16,6 +21,7 @@ export default function ShortenForm() {
       });
       await response.json();
       setUrl("");
+      handleUrlShortened();
     } catch (error) {
       console.error("Error shortening URL: ", error);
     } finally {

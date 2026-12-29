@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { CopyIcon, EyeIcon } from "lucide-react";
+import { Check, CopyIcon, EyeIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Url = {
@@ -15,6 +15,7 @@ type Url = {
 export default function UrlList() {
   const [urls, setUrls] = useState<Url[]>([]);
   const [copied, setCopied] = useState<boolean>(false);
+  const [copyUrl, setCopyUrl] = useState<string>("");
 
   const shortenerUrl = (code: string) =>
     `${process.env.NEXT_PUBLIC_BASE_URL}/${code}`;
@@ -34,6 +35,11 @@ export default function UrlList() {
     const fullUrl = `${shortenerUrl(code)}`;
     navigator.clipboard.writeText(fullUrl).then(() => {
       setCopied(true);
+      setCopyUrl(code);
+      setTimeout(() => {
+        setCopied(false);
+        setCopyUrl("");
+      }, 3000);
     });
   };
 
@@ -43,10 +49,13 @@ export default function UrlList() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold mb-2 w-120">Recent URLs</h2>
+      <h2 className="text-2xl font-bold mb-2 w-140">Recent URLs</h2>
       <ul className="space-y-2">
         {urls.map((url) => (
-          <li key={url.id} className="flex items-center gap-2 justify-between">
+          <li
+            key={url.id}
+            className="flex items-center gap-2 justify-between bg-card rounded-md text-card-foreground border p-3"
+          >
             <Link
               href={`/${url.shortCode}`}
               target="_blank"
@@ -61,7 +70,11 @@ export default function UrlList() {
                 className="text-muted-foreground hover:bg-muted"
                 onClick={() => handleCopyUrl(url.shortCode)}
               >
-                <CopyIcon className="w-4 h-4" />
+                {copied && copyUrl == url.shortCode ? (
+                  <Check className="w-4 h-4" />
+                ) : (
+                  <CopyIcon className="w-4 h-4" />
+                )}
                 <span className="sr-only">Copy URL</span>
               </Button>
               <span className="flex items-center text-sm gap-1">
