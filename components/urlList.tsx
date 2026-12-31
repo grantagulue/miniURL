@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "./ui/button";
 import { Check, CopyIcon, EyeIcon, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { RecentUrlsSkeleton } from "@/app/RecentUrlsSkeleton";
 
 type Url = {
   id: string;
@@ -115,7 +116,7 @@ export default function UrlList() {
             </li>
           ))
         ) : (
-          <Loader2 />
+          <RecentUrlsSkeleton count={5} />
         )}
       </ul>
     </div>
