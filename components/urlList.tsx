@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { Check, CopyIcon, EyeIcon, Loader2 } from "lucide-react";
+import { Check, CopyIcon, Delete, EyeIcon, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { RecentUrlsSkeleton } from "@/app/RecentUrlsSkeleton";
 
@@ -21,6 +21,26 @@ export default function UrlList() {
 
   const shortenerUrl = (code: string) =>
     `${process.env.NEXT_PUBLIC_BASE_URL}/${code}`;
+
+  const deletedUrl = async (id: string) => {
+    try {
+      setIsLoading(true);
+      const response = await fetch(`/api/delete/${id}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to delete URL");
+      }
+
+      // Remove the deleted item from state immediately
+      setUrls((prevUrls) => prevUrls.filter((url) => url.id !== id));
+    } catch (error) {
+      console.error("Error deleting URL:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const fetchUrls = async () => {
     setIsLoading(true);
@@ -112,6 +132,12 @@ export default function UrlList() {
                   <EyeIcon className="h-4 w-4" />
                   {url.visits} views
                 </span>
+                <Delete
+                  className="text-red-500"
+                  onClick={() => {
+                    deletedUrl(url.id);
+                  }}
+                />
               </div>
             </li>
           ))
