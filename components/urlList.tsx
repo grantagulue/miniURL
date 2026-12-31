@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { Check, CopyIcon, EyeIcon } from "lucide-react";
+import { Check, CopyIcon, EyeIcon, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Url = {
@@ -80,39 +80,43 @@ export default function UrlList() {
     <div>
       <h2 className="mb-2 text-xl font-bold sm:text-2xl">Recent URLs</h2>
       <ul className="space-y-2">
-        {urls.map((url) => (
-          <li
-            key={url.id}
-            className="flex flex-col gap-3 rounded-md border bg-card p-3 text-card-foreground sm:min-h-12 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-          >
-            <Link
-              href={`/${url.shortCode}`}
-              target="_blank"
-              className="min-w-0 truncate text-sm text-blue-500 sm:text-base"
+        {!isLoading ? (
+          urls.map((url) => (
+            <li
+              key={url.id}
+              className="flex flex-col gap-3 rounded-md border bg-card p-3 text-card-foreground sm:min-h-12 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
             >
-              {shortenerUrl(url.shortCode)}
-            </Link>
-            <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-muted-foreground hover:bg-muted"
-                onClick={() => handleCopyUrl(url.shortCode)}
+              <Link
+                href={`/${url.shortCode}`}
+                target="_blank"
+                className="min-w-0 truncate text-sm text-blue-500 sm:text-base"
               >
-                {copied && copyUrl == url.shortCode ? (
-                  <Check className="w-4 h-4" />
-                ) : (
-                  <CopyIcon className="w-4 h-4" />
-                )}
-                <span className="sr-only">Copy URL</span>
-              </Button>
-              <span className="flex items-center text-sm gap-1">
-                <EyeIcon className="h-4 w-4" />
-                {url.visits} views
-              </span>
-            </div>
-          </li>
-        ))}
+                {shortenerUrl(url.shortCode)}
+              </Link>
+              <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:bg-muted"
+                  onClick={() => handleCopyUrl(url.shortCode)}
+                >
+                  {copied && copyUrl == url.shortCode ? (
+                    <Check className="w-4 h-4" />
+                  ) : (
+                    <CopyIcon className="w-4 h-4" />
+                  )}
+                  <span className="sr-only">Copy URL</span>
+                </Button>
+                <span className="flex items-center text-sm gap-1">
+                  <EyeIcon className="h-4 w-4" />
+                  {url.visits} views
+                </span>
+              </div>
+            </li>
+          ))
+        ) : (
+          <Loader2 />
+        )}
       </ul>
     </div>
   );
